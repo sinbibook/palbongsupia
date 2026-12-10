@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "1.80.0",
-    "generatedAt": "2026-12-10T02:49:18.309412860Z",
+    "version": "1.81.0",
+    "generatedAt": "2026-12-10T02:51:48.750125797Z",
     "templateType": "trip_e",
     "propertyId": "4c232afe-8056-4cb5-a7da-dce8c344554a",
     "homepageId": "01a11957-2860-7b38-b175-fb8159cd8751"
@@ -2473,7 +2473,7 @@
                     "id": "01a25dd4-0245-7d11-9d98-dee3b617234b",
                     "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/01a11957-2860-7b38-b175-fb8159cd8751/index_essence/1796870504660-s2hq8faj5v.jpg",
                     "sortOrder": 2,
-                    "description": "계절 상관없는 실내 바베큐",
+                    "description": "사계절 언제나 따뜻한 실내에서 바비큐를 즐겨보세요.",
                     "isSelected": true,
                     "blockId": null
                   },
@@ -2489,7 +2489,7 @@
                     "id": "01a25dd4-0411-7ee3-86b9-a985bcf66aaa",
                     "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/01a11957-2860-7b38-b175-fb8159cd8751/index_essence/1796870504780-5ew4n0feh5.jpg",
                     "sortOrder": 4,
-                    "description": "자연 속 펜션",
+                    "description": "맑은 공기와 푸른 자연이 함께하는 펜션",
                     "isSelected": true,
                     "blockId": null
                   }

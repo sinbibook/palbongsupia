@@ -35,6 +35,35 @@
     this.mapPage();
   };
 
+  // 이용안내에서 채널 전용 블록 걷어내기
+  //
+  // 어드민은 블록정보 탭의 켜진 블록을 `[블록명]\n내용` 으로 이어 붙여 `property.usageGuide` 를 만든다.
+  // 2026-12-04 에 생긴 Trip 채널 문구 블록 4개(info_intro 소개 · info_resv 예약안내 ·
+  // info_traffic 교통정보 · info_etc_airbnb 시설안내(에어비앤비))도 어드민이 채널 전용으로
+  // 빼지 않아 이용안내 뒤에 붙는다. 내용이 앞 블록(입퇴실 · 인원추가 · 바베큐 · 애견)을
+  // 통째로 되풀이해서 홈페이지 이용안내가 두세 번 중복으로 보였다(2026-12-07 강릉 수와래).
+  // ⚠️ 블록 머리(`[블록명]`)는 첫 줄이거나 빈 줄 바로 다음 줄이다 — 블록 안 소제목
+  //    (`[주변관광지]` 처럼 머리 바로 아래 붙은 줄)은 머리로 보지 않는다.
+  // ⚠️ 다 걷어내 비면 '' 를 돌려줘 호출부 firstText 가 다음 폴백으로 넘어가게 한다.
+  var CHANNEL_BLOCK_TITLES = ['소개', '예약안내', '교통정보', '시설안내(에어비앤비)'];
+  BaseDataMapper.prototype.stripChannelBlocks = function (value) {
+    if (value === null || value === undefined) return value;
+    var lines = String(value).replace(/\r\n?/g, '\n').split('\n');
+    var out = [];
+    var skipping = false;
+    for (var i = 0; i < lines.length; i++) {
+      var m = /^\[(.+)\]$/.exec(lines[i].trim());
+      if (m && (i === 0 || lines[i - 1].trim() === '')) {
+        skipping = CHANNEL_BLOCK_TITLES.indexOf(m[1].trim()) !== -1;
+      }
+      if (!skipping) out.push(lines[i]);
+    }
+    return out
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  };
+
   // ── 데이터 접근 헬퍼 ──────────────────────────────────────
   BaseDataMapper.prototype.getProperty = function () {
     return (this.data && this.data.property) || {};
@@ -297,6 +326,27 @@
     upsertMetaByName('keywords', seo.keywords);
     upsertMetaByName('naver-site-verification', seo.naverSiteVerification);
     upsertMetaByName('google-site-verification', seo.googleSiteVerification);
+  };
+
+  // 데스크톱에서 숙소명이 제목 너비를 넘지 않도록 실제 렌더링 폭에 맞춘다.
+  BaseDataMapper.prototype.fitRoomPreviewTitle = function (nameEl) {
+    var title = nameEl.parentElement;
+    if (!title) return;
+    var fit = function () {
+      title.style.fontSize = '';
+      if (window.innerWidth <= 1024 || !nameEl.textContent.trim()) return;
+      var size = parseFloat(getComputedStyle(title).fontSize);
+      var width = title.clientWidth;
+      if (width && nameEl.scrollWidth > width) {
+        title.style.fontSize = (size * width / nameEl.scrollWidth * 0.99) + 'px';
+      }
+    };
+    fit();
+    if (!this._roomTitleFit) {
+      this._roomTitleFit = fit;
+      window.addEventListener('resize', fit);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    }
   };
 
   global.BaseDataMapper = BaseDataMapper;

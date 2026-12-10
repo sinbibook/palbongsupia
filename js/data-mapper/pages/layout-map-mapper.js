@@ -184,8 +184,9 @@
     // Property nameEn (customFields.property.nameEn 우선, 없으면 property.nameEn, 둘 다 없으면 빼고)
     var englishNameEl = document.querySelector('[data-property-english-name]');
     var propertyNameEn = this.getPropertyNameEn();
-    if (englishNameEl && propertyNameEn) {
-      englishNameEl.textContent = propertyNameEn;
+    if (englishNameEl) {
+      englishNameEl.textContent = propertyNameEn || '';
+      this.fitRoomPreviewTitle(englishNameEl);
     }
 
     // 설명: layoutMap.hero.description 1순위 → 없으면 빈 값 (하드코딩 기본 설명 없음)
@@ -246,7 +247,6 @@
 
       var imgDiv = document.createElement('div');
       imgDiv.className = 'img';
-      imgDiv.style.minHeight = '450px';
       imgDiv.style.zIndex = '0';
       imgDiv.style.overflow = 'hidden';
 
